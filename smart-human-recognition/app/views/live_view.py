@@ -24,6 +24,13 @@ cfg = settings()
 
 page_header("Live view", "Run the camera: recognise enrolled students, record attendance and flag items for review.")
 
+if cfg.demo_mode:
+    # A cloud server has no webcam, and the demo must never take in real faces.
+    st.info("This is the online demo, so the camera is off. The live view runs on the laptop next to the "
+            "webcam: `python scripts/run_live.py` or this page in the local dashboard.",
+            icon=":material/videocam_off:")
+    st.stop()
+
 sessions = services.attendance.open_sessions()
 choices = [None] + [s["id"] for s in sessions]
 labels = {None: "No attendance session (identify only)"} | {s["id"]: session_label(s) for s in sessions}

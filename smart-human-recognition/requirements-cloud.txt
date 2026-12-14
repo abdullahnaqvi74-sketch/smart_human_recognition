@@ -1,0 +1,23 @@
+# Dependencies for the online demo dashboard only (Render). Install with:
+#   pip install -r requirements-cloud.txt
+#
+# The cloud server has no camera, so the heavy live-pipeline libraries (ultralytics/PyTorch, mediapipe)
+# are left out: the demo's camera pages are turned off and those modules are only imported lazily.
+# The full list for the laptop stays in requirements.txt.
+
+numpy>=1.26
+opencv-python-headless>=4.9  # image handling without a screen (servers have none)
+scikit-learn>=1.4
+pandas>=2.1
+joblib>=1.3
+streamlit>=1.40
+plotly>=5.20
+SQLAlchemy>=2.0
+psycopg[binary]>=3.2         # PostgreSQL driver for the Supabase database
+pydantic>=2.6
+PyYAML>=6.0
+python-dotenv>=1.0
+cryptography>=42
+openpyxl>=3.1
+matplotlib>=3.8
+psutil>=5.9

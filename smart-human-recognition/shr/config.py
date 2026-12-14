@@ -226,6 +226,15 @@ class Settings(_Section):
                 url = prefix + (PROJECT_ROOT / rest).as_posix()
         return url
 
+    @property
+    def demo_mode(self) -> bool:
+        """True on the public cloud demo (environment variable SHR_DEMO_MODE=1).
+
+        The demo holds fictional people only, so it turns off everything that would take in real
+        biometric data: the camera pages and adding face photos at enrolment.
+        """
+        return os.getenv("SHR_DEMO_MODE", "").strip().lower() in {"1", "true", "yes", "on"}
+
     def model_path(self, name: str) -> Path | None:
         """Absolute path of a model listed under `models:` (e.g. settings.model_path("face_detector"))."""
         return resolve_path(getattr(self.models, name))

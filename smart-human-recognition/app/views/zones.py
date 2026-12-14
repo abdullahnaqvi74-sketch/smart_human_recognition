@@ -43,7 +43,10 @@ with right, st.container(border=True):
     st.markdown("#### Check the zones on camera")
     st.caption("Takes one picture and draws the zones and exam seats on it. The picture is not saved, and "
                "it disappears when you sign out or press Clear.")
-    if has_role(user, "reviewer"):
+    if cfg.demo_mode:
+        st.info("The online demo has no camera. Use the local dashboard on the laptop for this check.",
+                icon=":material/videocam_off:")
+    elif has_role(user, "reviewer"):
         b1, b2 = st.columns([3, 1])
         if b1.button("Preview zones on the camera", icon=":material/photo_camera:", width="stretch"):
             st.session_state.pop("zone_preview", None)

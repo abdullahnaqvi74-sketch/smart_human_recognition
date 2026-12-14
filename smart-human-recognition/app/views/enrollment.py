@@ -125,8 +125,14 @@ with tab_enrol:
         if state["msg"]:
             st.success(state["msg"])
             state["msg"] = None
-        source = st.radio("Photo source", ["Camera", "Upload files"], horizontal=True)
-        if source == "Camera":
+        source = None if cfg.demo_mode else st.radio("Photo source", ["Camera", "Upload files"],
+                                                      horizontal=True)
+        if source is None:
+            # The cloud demo holds fictional people only: no face photos and no templates ever go in.
+            st.info("This is the online demo, so adding face photos is turned off and no face data is "
+                    "stored here. Enrol real students in the local dashboard on the laptop.",
+                    icon=":material/no_photography:")
+        elif source == "Camera":
             shot = st.camera_input("Take a photo", key=f"cam_{student_id}_{len(state['pending'])}")
             if shot is not None:
                 digest = hashlib.sha1(shot.getvalue()).hexdigest()

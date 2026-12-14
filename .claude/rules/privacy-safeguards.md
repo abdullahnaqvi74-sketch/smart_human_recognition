@@ -20,6 +20,7 @@ or "for testing". If a request would need that, stop and explain the conflict in
 | Retention purge deletes monitoring data older than `privacy.retention_days` | `shr/services/retention.py` |
 | Early deletion of review items: admin only, dismissed items only, reason required, one audit entry; the audit log itself is never deleted | `shr/services/retention.py`, `app/views/review_queue.py` |
 | `processing.show_names: false` hides names on screen (video overlay and live-view table) | `shr/pipeline/overlay.py`, `app/views/live_view.py` |
+| The online demo (Render + Supabase) holds fictional people only: `SHR_DEMO_MODE=1` turns off the camera pages and enrolment face photos, and demo data is only written in demo mode | `shr/demo_data.py`, `app/views/live_view.py`, `app/views/enrollment.py`, `docs/ETHICS_AND_PRIVACY.md` |
 
 ## Wording
 

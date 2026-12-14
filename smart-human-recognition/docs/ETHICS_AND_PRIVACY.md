@@ -98,6 +98,26 @@ Review items made while testing the camera can be removed early: Review queue â†
 snapshots are deleted too. The audit log keeps one entry saying who deleted which items and why; the audit
 log itself is never deleted, so the oversight record stays complete.
 
+## The online demo (Render + Supabase)
+
+There is a public demo of the dashboard: the landing page on Vercel, the dashboard on Render and its
+database on Supabase. **It holds fictional people only** (P01-P12, made-up records). Real student data,
+face templates and snapshots stay on the laptop's local database and never go to these services.
+
+The code enforces this. With `SHR_DEMO_MODE=1` (set only on Render):
+
+- the Live view and the zone camera check are turned off (a cloud server has no webcam anyway);
+- enrolment cannot add face photos, so no templates are ever stored in the cloud;
+- a banner on every page says the data is fictional;
+- `scripts/prepare_demo.py` fills an empty database with fictional data, and refuses to run without
+  demo mode, so it can never mix fake records into the real database.
+
+The demo uses its own database login (it can see only the `shr` schema, which Supabase's public web API
+cannot reach), its own encryption key and its own admin password, all set as Render environment variables
+and none shared with the laptop. Using the cloud for **real** students would need the university's
+approval, a data-processing agreement with the providers, an updated consent form and this document
+rewritten first.
+
 ## Out of scope for the first prototype
 
 One camera in a controlled classroom or lab. Multi-camera use, remote access and production-grade biometric

@@ -82,6 +82,27 @@ def test_page_renders_with_data(populated, page):
     assert not at.exception, at.exception
 
 
+def test_demo_mode_turns_off_live_camera(fresh_app, monkeypatch):
+    monkeypatch.setenv("SHR_DEMO_MODE", "1")
+    at = AppTest.from_file(str(APP / "views" / "live_view.py"), default_timeout=30)
+    at.session_state["user"] = fresh_app
+    at.run()
+    assert not at.exception
+    assert any("camera is off" in i.value for i in at.info)
+    assert not at.button  # no start button, no Find cameras
+
+
+def test_demo_mode_turns_off_face_photos(populated, services, monkeypatch):
+    monkeypatch.setenv("SHR_DEMO_MODE", "1")
+    at = AppTest.from_file(str(APP / "views" / "enrollment.py"), default_timeout=30)
+    at.session_state["user"] = populated
+    at.run()
+    at.radio[0].set_value("Existing student").run()
+    assert not at.exception
+    assert any("adding face photos is turned off" in i.value for i in at.info)
+    assert not any(r.label == "Photo source" for r in at.radio)
+
+
 @pytest.mark.parametrize("page", ["overview", "reports"])
 def test_pages_listing_review_items_show_notice(populated, page):
     at = AppTest.from_file(str(APP / "views" / f"{page}.py"), default_timeout=30)

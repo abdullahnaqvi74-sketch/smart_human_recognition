@@ -15,7 +15,7 @@ if str(ROOT) not in sys.path:
 
 import streamlit as st  # noqa: E402
 
-from shr.ui.common import ROLE_RANK, apply_style, current_user, get_services  # noqa: E402
+from shr.ui.common import ROLE_RANK, apply_style, current_user, get_services, settings  # noqa: E402
 
 ASSETS = Path(__file__).resolve().parent / "assets"
 VIEWS = Path(__file__).resolve().parent / "views"
@@ -23,6 +23,9 @@ VIEWS = Path(__file__).resolve().parent / "views"
 st.set_page_config(page_title="Smart Human Recognition", page_icon=str(ASSETS / "icon.svg"), layout="wide")
 apply_style()
 st.logo(str(ASSETS / "logo.svg"), icon_image=str(ASSETS / "icon.svg"), size="large")
+if settings().demo_mode:
+    st.sidebar.warning("**Online demo.** Everyone here is fictional. The camera is off and no face data "
+                       "is stored.", icon=":material/science:")
 
 
 def sign_out() -> None:
