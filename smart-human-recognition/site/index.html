@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smart Human Recognition &amp; Intelligent Activity Monitoring</title>
+<meta name="description" content="A university machine-learning project: a webcam system that takes attendance for consenting students and flags moments for a person to review.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap">
+<style>
+  :root {
+    --teal: #0d7a6f; --teal-deep: #0c3b37; --mint: #5fe0cb; --amber: #f2a541;
+    --ink: #0f1f1d; --muted: #4a5c59; --line: #dbe4e2; --soft: #f2f6f5; --bg: #ffffff;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --teal: #3cc4ad; --ink: #e4eeec; --muted: #9fb3af; --line: #243431; --soft: #14201e; --bg: #0c1312; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Figtree, system-ui, sans-serif; color: var(--ink); background: var(--bg); line-height: 1.6; }
+  a { color: var(--teal); }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+  header.hero { background: var(--teal-deep); color: #e6f2ef; padding: 28px 0 72px; }
+  .brand { display: flex; align-items: center; gap: 12px; font-weight: 700; letter-spacing: .2px; }
+  .brand img { width: 36px; height: 36px; }
+  .hero h1 { font-size: clamp(2rem, 4.6vw, 3.2rem); line-height: 1.12; margin: 56px 0 16px; max-width: 760px; font-weight: 800; }
+  .hero p.lead { font-size: 1.18rem; max-width: 660px; color: #c5ded9; margin: 0 0 32px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 13px 22px; border-radius: 10px; font-weight: 700; text-decoration: none; font-size: 1rem; }
+  .btn.primary { background: var(--mint); color: var(--teal-deep); }
+  .btn.ghost { border: 1.5px solid #5f8f89; color: #e6f2ef; }
+  .btn:focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; }
+  .note { margin-top: 18px; font-size: .92rem; color: #9fc3bc; }
+  section { padding: 64px 0 8px; }
+  h2 { font-size: 1.7rem; margin: 0 0 8px; }
+  .sub { color: var(--muted); margin: 0 0 28px; max-width: 680px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
+  .card { border: 1px solid var(--line); border-radius: 12px; padding: 20px; background: var(--bg); }
+  .card h3 { margin: 0 0 6px; font-size: 1.05rem; }
+  .card p { margin: 0; color: var(--muted); font-size: .96rem; }
+  ol.flow { counter-reset: step; list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+  ol.flow li { counter-increment: step; display: grid; grid-template-columns: 40px 1fr; gap: 14px; align-items: start; padding: 14px 16px; border-radius: 12px; background: var(--soft); }
+  ol.flow li::before { content: counter(step); width: 32px; height: 32px; border-radius: 50%; background: var(--teal); color: #fff; font-weight: 700; display: grid; place-items: center; }
+  ol.flow li.human { background: color-mix(in srgb, var(--amber) 18%, var(--bg)); }
+  ol.flow li.human::before { background: var(--amber); color: #3a2600; }
+  ol.flow b { display: block; }
+  ol.flow span { color: var(--muted); }
+  .privacy { border-left: 4px solid var(--teal); padding: 4px 0 4px 20px; }
+  .privacy ul { padding-left: 20px; margin: 0; }
+  .privacy li { margin: 6px 0; }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tag { border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; font-size: .9rem; color: var(--muted); }
+  footer { margin-top: 72px; padding: 28px 0 40px; border-top: 1px solid var(--line); color: var(--muted); font-size: .92rem; }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="brand"><img src="icon.svg" alt="">Smart Human Recognition</div>
+    <h1>A classroom camera that takes attendance and leaves every decision to a person.</h1>
+    <p class="lead">A university machine-learning project. It recognises students who gave consent, records
+      attendance, notices activity and phones, and raises <em>review items</em>. It never decides anything about anyone.</p>
+    <div class="actions">
+      <a class="btn primary" href="https://shr-dashboard-demo.onrender.com" target="_blank" rel="noopener">Open the live demo dashboard →</a>
+      <a class="btn ghost" href="https://github.com/abdullahnaqvi74-sketch/smart_human_recognition" target="_blank" rel="noopener">Source code on GitHub</a>
+    </div>
+    <p class="note">The demo uses fictional people only and has no camera. It runs on a free server, so the first visit
+      can take about a minute to wake it up. Ask the project author for a demo sign-in.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section>
+    <h2>What it does</h2>
+    <p class="sub">One webcam and a laptop. Every feature below runs live, about 30 pictures a second.</p>
+    <div class="grid">
+      <div class="card"><h3>Attendance by face</h3><p>Matches enrolled students' faces and records present or late, only while a class session is open.</p></div>
+      <div class="card"><h3>Activity from body pose</h3><p>33 body points per person: sitting, standing, walking, head direction, a raised hand.</p></div>
+      <div class="card"><h3>Phones and objects</h3><p>Spots a phone and links it to the nearest hand.</p></div>
+      <div class="card"><h3>Zones and seats</h3><p>Logs door crossings and restricted areas; an exam seat map shows empty seats.</p></div>
+      <div class="card"><h3>Exam mode</h3><p>Observational indicators (looking down for 16 s, phone visible) become review items with a printable report.</p></div>
+      <div class="card"><h3>Dashboard with roles</h3><p>Viewer, reviewer and admin. Every change by a person is written to an audit log.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>How it works</h2>
+    <p class="sub">Each picture goes through the same steps. The last step is always a person.</p>
+    <ol class="flow">
+      <li><div><b>Camera</b><span>The webcam sends about 30 pictures a second.</span></div></li>
+      <li><div><b>Find and follow people</b><span>YOLO finds each person and gives them a temporary number (never an identity).</span></div></li>
+      <li><div><b>Recognise faces</b><span>A face becomes 128 numbers and is compared with enrolled students. It needs three clear matches before attendance is recorded.</span></div></li>
+      <li><div><b>Body points</b><span>MediaPipe finds 33 points per person: head direction, lean, raised hand.</span></div></li>
+      <li><div><b>Objects, zones, seats</b><span>Phones near a hand; door lines and exam seats.</span></div></li>
+      <li><div><b>Timed rules</b><span>Something is flagged only if it lasts long enough, e.g. a head turned for 8 s.</span></div></li>
+      <li><div><b>Save safely</b><span>Attendance and review items are written in the background, so the video never waits.</span></div></li>
+      <li class="human"><div><b>A person decides</b><span>A reviewer looks at each item, then dismisses it or adds a note.</span></div></li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Privacy by design</h2>
+    <p class="sub">This system handles biometric data, so the safeguards are built into the code and covered by tests.</p>
+    <div class="privacy">
+      <ul>
+        <li>No enrolment without recorded consent. Students can withdraw, and all their data is deleted.</li>
+        <li>Faces are stored only as encrypted templates; enrolment photos are thrown away.</li>
+        <li>One uncertain match never creates a record.</li>
+        <li>Review items describe what was seen and for how long, never what it means.</li>
+        <li>Old monitoring data is deleted automatically after a set number of days.</li>
+        <li>Real student data stays on the laptop. This online demo holds fictional people only.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h2>Built with</h2>
+    <div class="tags">
+      <span class="tag">Python</span><span class="tag">OpenCV</span><span class="tag">YOLO11 + ByteTrack</span>
+      <span class="tag">YuNet + SFace</span><span class="tag">MediaPipe Pose</span><span class="tag">scikit-learn</span>
+      <span class="tag">Streamlit</span><span class="tag">SQLAlchemy</span><span class="tag">PostgreSQL (Supabase)</span>
+      <span class="tag">Render</span><span class="tag">Vercel</span>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">University machine-learning project. Ultralytics YOLO is licensed under AGPL-3.0.</div>
+</footer>
+</body>
+</html>

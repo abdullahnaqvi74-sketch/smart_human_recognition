@@ -8,6 +8,22 @@ Models are trained in the cloud (Colab or Kaggle) or on your laptop, and run liv
 > prompts to look, never evidence. Only enrol people who have given informed consent.
 > Read [docs/ETHICS_AND_PRIVACY.md](docs/ETHICS_AND_PRIVACY.md) before using real people's data.
 
+## Online demo
+
+The demo holds **fictional people only** and has no camera. The real system runs on the laptop.
+
+| Part | Where | Deployed from |
+|---|---|---|
+| Landing page | Vercel (`site/`) | GitHub `main`, automatically |
+| Dashboard | Render: https://shr-dashboard-demo.onrender.com | GitHub `main`, automatically |
+| Database | Supabase PostgreSQL, schema `shr` | tables and demo data made by `scripts/prepare_demo.py` |
+
+Render settings: build `cd smart-human-recognition && pip install -r requirements-cloud.txt`; start
+`cd smart-human-recognition && python scripts/prepare_demo.py && streamlit run app/main.py --server.port $PORT
+--server.address 0.0.0.0 --server.headless true`; environment `PYTHON_VERSION`, `SHR_DEMO_MODE=1`,
+`SHR_DATABASE_URL`, `SHR_TEMPLATE_KEY` (a separate demo key), `SHR_DEMO_ADMIN_PASSWORD`,
+`SHR_DEMO_GUEST_PASSWORD`. Never set `SHR_DEMO_MODE` on the laptop.
+
 ---
 
 ## How it works
