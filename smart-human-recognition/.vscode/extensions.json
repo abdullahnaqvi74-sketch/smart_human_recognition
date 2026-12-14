@@ -1,0 +1,13 @@
+{
+  "recommendations": [
+    "ms-python.python",
+    "ms-python.vscode-pylance",
+    "ms-python.debugpy",
+    "ms-toolsai.jupyter",
+    "charliermarsh.ruff",
+    "bierner.markdown-mermaid",
+    "redhat.vscode-yaml",
+    "mechatroner.rainbow-csv",
+    "qwtel.sqlite-viewer"
+  ]
+}

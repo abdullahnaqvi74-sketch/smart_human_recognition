@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 48" width="240" height="48">
+  <rect x="2" y="4" width="40" height="40" rx="11" fill="#5fe0cb"/>
+  <path d="M10 24c4-7 9-10.5 12-10.5S30 17 34 24c-4 7-9 10.5-12 10.5S14 31 10 24z" fill="none" stroke="#0c3b37" stroke-width="3" stroke-linejoin="round"/>
+  <circle cx="22" cy="24" r="4.6" fill="#0c3b37"/>
+  <text x="54" y="22" font-family="Figtree, Segoe UI, sans-serif" font-size="17" font-weight="800" fill="#e6f2ef">Smart Human</text>
+  <text x="54" y="40" font-family="Figtree, Segoe UI, sans-serif" font-size="13" font-weight="500" fill="#9ec9c2">Recognition</text>
+</svg>

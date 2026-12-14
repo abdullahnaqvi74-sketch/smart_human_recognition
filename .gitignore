@@ -1,0 +1,6 @@
+# Claude Code runtime and personal files (project rules and shared settings ARE committed)
+.claude/scheduled_tasks.lock
+.claude/settings.local.json
+CLAUDE.local.md
+
+# The project's own ignores (secrets, data, models, .venv) are in smart-human-recognition/.gitignore

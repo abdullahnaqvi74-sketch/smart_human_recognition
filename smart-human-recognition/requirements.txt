@@ -1,0 +1,23 @@
+# Core libraries for the live application.
+# Install with:  pip install -r requirements.txt
+#
+# NVIDIA GPU users: install PyTorch with CUDA from https://pytorch.org FIRST,
+# then run this file. Ultralytics will reuse that PyTorch.
+
+numpy>=1.26
+opencv-python>=4.9          # camera, drawing, YuNet face detector, SFace face recogniser
+mediapipe>=0.10.14          # Pose Landmarker (body landmarks)
+ultralytics>=8.3.0          # YOLO person/object detection + ByteTrack tracking (AGPL-3.0 licence)
+scikit-learn>=1.4           # Random Forest / SVM activity classifier
+pandas>=2.1
+joblib>=1.3
+streamlit>=1.40             # dashboard
+plotly>=5.20                # charts in the dashboard
+SQLAlchemy>=2.0             # database layer (SQLite now, MySQL later)
+pydantic>=2.6               # validated configuration
+PyYAML>=6.0
+python-dotenv>=1.0
+cryptography>=42            # encrypts face templates at rest
+openpyxl>=3.1               # Excel export
+matplotlib>=3.8             # evaluation plots
+psutil>=5.9                 # CPU use in the camera check

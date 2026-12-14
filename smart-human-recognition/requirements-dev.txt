@@ -1,0 +1,6 @@
+# Tools for development and testing.
+# Install with:  pip install -r requirements-dev.txt
+pytest>=8.0
+ruff>=0.5
+ipykernel>=6.29
+jupyter>=1.0

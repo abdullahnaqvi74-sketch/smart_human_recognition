@@ -1,0 +1,114 @@
+# =====================================================================
+#  Smart Human Recognition - main configuration
+#  Change behaviour here, not in the code.
+#  Paths are relative to the project folder.
+# =====================================================================
+
+camera:
+  source: 0                # 0 = built-in webcam, 1 = USB webcam, or a video file path / RTSP URL
+  width: 1280
+  height: 720
+  fps: 30
+  flip_horizontal: false   # mirror the picture (natural for a front-facing webcam)
+  threaded: true           # read frames in a background thread so the newest frame is always used
+  backend: auto            # auto | dshow (Windows) | msmf (Windows) | v4l2 (Linux) | avfoundation (macOS)
+
+processing:
+  inference_size: 640      # YOLO input size. Use 480 or 320 on a slow CPU
+  face_every_n_frames: 3   # run face detection on every Nth frame
+  max_pose_people: 6       # run pose for at most this many people per frame (largest first)
+  track_timeout_s: 2.0     # forget a person after they have been missing for this long
+  show_names: true         # false = show "Registered student" instead of the name on screen
+  debug_overlay: false     # true = show head yaw/pitch numbers (useful to calibrate thresholds)
+
+models:
+  device: null             # null = automatic, "cpu", "0" = first NVIDIA GPU, "mps" = Apple silicon
+  person_detector: models/yolo11n.pt
+  object_detector: null    # null = reuse person_detector (COCO classes), or e.g. models/phone_detector.pt
+  tracker: bytetrack.yaml
+  face_detector: models/face_detection_yunet_2023mar.onnx
+  face_recognizer: models/face_recognition_sface_2021dec.onnx
+  pose_landmarker: models/pose_landmarker_lite.task
+  activity_classifier: models/activity_classifier.joblib
+
+detection:
+  person_conf: 0.40
+  object_conf: 0.45
+  object_classes: ["cell phone"]   # names exactly as the detector knows them (COCO uses "cell phone").
+                                   # For an exam, add "book" (and "laptop") to flag them too.
+  object_every_n_frames: 2         # only used when object_detector is a separate model
+
+face:
+  detect_score_threshold: 0.80
+  min_face_size: 48                # pixels; smaller faces are ignored because they are unreliable
+  match_threshold: 0.45            # cosine similarity for a match. VALIDATE with scripts/evaluate_face_threshold.py
+  review_threshold: 0.36           # between review_threshold and match_threshold -> "Needs review"
+  min_margin: 0.05                 # best student must beat the second-best student by this much
+  confirmations_required: 3        # matches needed inside the window before attendance is recorded
+  confirmation_window_s: 10
+  reverify_every_s: 30
+  enrollment_min_images: 3
+  enrollment_min_face_size: 100
+  enrollment_min_sharpness: 60     # variance of Laplacian; lower means blurrier
+
+activity:
+  sample_rate_hz: 10               # pose samples per second used for activity (training and live must match)
+  window_size: 20                  # samples per window (20 at 10 Hz = 2 seconds)
+  stride: 5                        # predict after every 5 new samples (0.5 seconds)
+  min_visibility: 0.5
+  max_missing_ratio: 0.3
+  min_confidence: 0.5              # below this the label shown is "uncertain"
+  smoothing: 3                     # majority vote over the last N predictions
+  classes: [sitting, standing, walking, running, upstairs, downstairs]
+
+alerts:
+  enabled: true
+  object_min_seconds: 5            # watched object (e.g. phone) visible for this long
+  head_away_min_seconds: 8
+  head_down_min_seconds: 15
+  unknown_person_min_seconds: 10
+  gap_tolerance_seconds: 1.0       # short gaps (a missed frame) do not reset a timer
+  cooldown_seconds: 120            # no repeat alert for the same person unless the priority rises
+  yaw_threshold: 0.35              # head turn ratio; calibrate with debug_overlay
+  pitch_down_threshold: 0.22       # looking-down ratio; calibrate with debug_overlay
+  # Exam-mode posture indicators (from pose). Each is a review prompt, never a verdict.
+  hand_raised_min_seconds: 2       # a wrist held above the shoulder (usually "I need help")
+  lean_min_seconds: 8              # body leaning to one side
+  lean_threshold: 0.25             # sideways lean ratio (shoulders vs hips / torso); calibrate with debug_overlay
+  hands_hidden_min_seconds: 20     # both hands out of the camera's view
+  close_person_min_seconds: 15     # another person very close
+  close_person_ratio: 0.6          # "close" = box centres nearer than this x the average box width
+  save_snapshots: true             # store a cropped image with each review item (deleted by retention)
+
+# Zones use fractions of the frame: [0, 0] is top-left, [1, 1] is bottom-right.
+# A line logs entry/exit. If entries show as exits, swap the two points.
+zones:
+  - name: Main door
+    type: line
+    points: [[0.08, 0.55], [0.08, 0.98]]
+  - name: Staff desk
+    type: polygon
+    restricted: true
+    points: [[0.72, 0.10], [0.97, 0.10], [0.97, 0.45], [0.72, 0.45]]
+
+# Exam seats (fractions of the frame, like zones). Each seat is a polygon around where one person sits.
+# Easiest: Exam view -> Seat map -> Edit seat layout (admin). Or: python scripts/make_seat_grid.py --rows 3 --cols 4 --save
+# Then check them on the live video (seats are drawn with their names).
+exam:
+  seat_claim_seconds: 30           # someone must sit in a seat this long before it counts as "in use"
+  seat_empty_min_seconds: 180      # an in-use seat empty this long becomes a review item
+  seats: []                        # leave empty to use seats_file (the dashboard's seat editor saves there)
+  seats_file: config/seats.yaml    # seat layout file; edit it in Exam view -> Seat map -> Edit seat layout
+
+attendance:
+  late_after_minutes: 10
+
+database:
+  url: sqlite:///data/shr.db
+
+privacy:
+  consent_version: "1.0"
+  retention_days: 90
+  snapshot_dir: data/snapshots
+
+log_level: INFO

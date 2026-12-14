@@ -1,0 +1,43 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Environments and secrets
+.venv/
+venv/
+env/
+.env
+
+# Personal and biometric data - never commit these
+data/*.db
+data/*.db-*
+data/snapshots/
+data/activity/raw/
+data/activity/synthetic/
+data/face_eval/
+data/datasets/
+
+# Model weights (download or train them instead)
+models/*.pt
+models/*.onnx
+models/*.task
+models/*.joblib
+models/*.engine
+*.pt
+
+# Outputs
+reports/**/*.png
+reports/**/*.json
+reports/**/*.csv
+reports/screenshots/
+runs/
+*.mp4
+*.avi
+
+# OS / editor
+.DS_Store
+Thumbs.db

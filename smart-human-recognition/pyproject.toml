@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "smart-human-recognition"
+version = "0.1.0"
+description = "Smart Human Recognition & Intelligent Activity Monitoring System (university machine learning project)"
+readme = "README.md"
+requires-python = ">=3.10"   # Python 3.11 is recommended
+# Dependencies are listed in requirements.txt so they can be installed step by step.
+dependencies = []
+
+[tool.setuptools.packages.find]
+include = ["shr*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+filterwarnings = ["ignore::DeprecationWarning"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+extend-exclude = ["notebooks"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["E501"]

@@ -1,0 +1,13 @@
+{
+  // Run from Terminal > Run Task...
+  "version": "2.0.0",
+  "tasks": [
+    { "label": "Setup project", "type": "shell", "command": "python scripts/setup_project.py", "problemMatcher": [] },
+    { "label": "Download models", "type": "shell", "command": "python scripts/download_models.py", "problemMatcher": [] },
+    { "label": "Run dashboard", "type": "shell", "command": "streamlit run app/main.py", "isBackground": true, "problemMatcher": [] },
+    { "label": "Run live window", "type": "shell", "command": "python scripts/run_live.py", "problemMatcher": [] },
+    { "label": "Train activity model", "type": "shell", "command": "python scripts/train_activity.py", "problemMatcher": [] },
+    { "label": "Run tests", "type": "shell", "command": "python -m pytest", "group": { "kind": "test", "isDefault": true }, "problemMatcher": [] },
+    { "label": "Lint (ruff)", "type": "shell", "command": "ruff check .", "problemMatcher": [] }
+  ]
+}

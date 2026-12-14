@@ -1,0 +1,48 @@
+[theme]
+# One teal brand across light and dark; deep-teal sidebar. Change colours here, not in the pages.
+font = "Figtree:https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap, sans-serif"
+headingFont = "Figtree:https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap, sans-serif"
+baseRadius = "0.65rem"
+showWidgetBorder = true
+showSidebarBorder = false
+chartCategoricalColors = ["#0d7a6f", "#f2a541", "#3c6e91", "#d1495b", "#7fb7a8", "#8c6bb1"]
+
+[theme.light]
+primaryColor = "#0d7a6f"
+backgroundColor = "#ffffff"
+secondaryBackgroundColor = "#f2f6f5"
+textColor = "#0f1f1d"
+borderColor = "#dbe4e2"
+linkColor = "#0d7a6f"
+
+[theme.light.sidebar]
+primaryColor = "#5fe0cb"
+backgroundColor = "#0c3b37"
+secondaryBackgroundColor = "#134a45"
+textColor = "#e6f2ef"
+borderColor = "#1d5a54"
+linkColor = "#9ef0e1"
+
+[theme.dark]
+primaryColor = "#3cc4ad"
+backgroundColor = "#0c1312"
+secondaryBackgroundColor = "#14201e"
+textColor = "#e4eeec"
+borderColor = "#243431"
+linkColor = "#5fe0cb"
+
+[theme.dark.sidebar]
+primaryColor = "#5fe0cb"
+backgroundColor = "#081110"
+secondaryBackgroundColor = "#11201e"
+textColor = "#e4eeec"
+borderColor = "#1a2e2b"
+linkColor = "#9ef0e1"
+
+[server]
+headless = false
+runOnSave = false
+maxUploadSize = 20
+
+[browser]
+gatherUsageStats = false
